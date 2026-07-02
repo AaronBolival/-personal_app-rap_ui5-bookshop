@@ -1,0 +1,14 @@
+<mvc:View controllerName="bookshop2.controller.App"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f">
+    <App id="app" class="sapUiContentPadding" >
+        <pages >
+        
+            <mvc:XMLView id="id_xmlview_Home" controllerName="bookshop2.controller.Home" viewName="bookshop2.view.Home"></mvc:XMLView> 
+             
+        </pages>
+
+    </App>
+</mvc:View>

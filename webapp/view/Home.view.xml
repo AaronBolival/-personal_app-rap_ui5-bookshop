@@ -1,0 +1,144 @@
+<mvc:View xmlns:tnt="sap.tnt" controllerName="bookshop2.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:cards="sap.f.cards"
+	xmlns:l="sap.ui.layout"
+	xmlns:lf="sap.ui.layout.form"
+    >
+
+    <f:FlexibleColumnLayout 
+        id="_id_Home_FCL"
+        layout="OneColumn"
+        backgroundDesign="Solid">
+
+        <f:beginColumnPages>
+                
+            <Page id="_id_HomePage" title="{i18n>title}" showNavButton="false" navButtonPress="onNavBack" class="sapUiResponsiveContentPadding" floatingFooter="true">
+                <content>
+                    <mvc:XMLView id="id_xmlview_Home_TopHeader" controllerName="bookshop2.controller.TopHeader" viewName="bookshop2.view.TopHeader"></mvc:XMLView>  
+                    <mvc:XMLView id="id_xmlview_Home_Carousel" controllerName="bookshop2.controller.Carousel" viewName="bookshop2.view.Carousel"></mvc:XMLView>   
+
+                    <Toolbar id="_id_home_toolbar0" design="Transparent" class="sapUiSmallMargin"/>
+
+                    <Title id="_id_home_lblGenres" text="Genre" class="sapUiSmallMargin lblTextSize1"/>
+
+                    <HBox id="_id_home_genre_container" class="sapUiSmallMargin" justifyContent="Center" alignItems="Center" alignContent="Center" backgroundDesign="Transparent" 
+                        items="{/Genres}" >
+                        <items>
+                            <HBox id="_id_home_genre_hbox" backgroundDesign="Transparent" class="" justifyContent="Center" alignItems="Center" alignContent="Center" > 
+                                <ToolbarSeparator id="_id_home_separator0"/> 
+                                <Button id="_id_btn_genre_button" text="{GenreName}" class="sapUiSmallMargin" press="onGenreButtonPress"/>
+                                <ToolbarSeparator id="_id_home_separator1"/>                                     
+                            </HBox>
+                        </items
+                    >              
+                    </HBox> 
+
+                    <Toolbar id="_id_home_toolbar1" design="Transparent" class="sapUiSmallMargin"/>
+
+                    <VBox id="_id_home_toolbar1_vbox_seeallbooks" justifyContent="Center" alignItems="Center" alignContent="Center" class="sapUiSmallMargin" >
+                        <Button id="_id_home_btnSeeallBooks" text="See All Books" type="Unstyled" class="sapUiSmallMargin" press="onSeeAllBooksPress"/>
+                    </VBox>
+
+                    <Toolbar id="_id_home_toolbar2" design="Transparent" class="sapUiSmallMargin"/>
+
+                    <Title id="_id_home_lblFeaturedBooks" text="Featured Books" class="sapUiSmallMargin lblTextSize1"/>
+                    
+                    <Carousel
+                        id="_id_home_carousel_FeturedBooks"
+                        ariaLabelledBy="_id_home_lblFeaturedBooks"
+                        height="auto"
+                        pageIndicatorBackgroundDesign="Transparent"
+                        pages="{
+                            path: 'FeaturedBooksModel>/'
+                        }">
+                        <customLayout>
+                            <!-- <CarouselLayout id="_IDGenCarouselLayout" visiblePagesCount="{settings>/pagesCount}"/> -->
+                            <CarouselLayout id="_id_home_carouselLayout1" visiblePagesCount="{settings>/pagesCount}"/>
+                        </customLayout>
+                        <ScrollContainer id="_id_home_carousel_scrollcontainer_featuredBooks" height="auto" width="100%"
+                            vertical="false"
+                            horizontal="false"
+                            class="sapUiContentPadding"
+                            >
+                            <f:Card id="_IDGenCard1">
+                                <f:header>
+                                    <cards:Header id="_IDGenHeader"
+                                        title="{FeaturedBooksModel>Title}"
+                                        subtitle="{FeaturedBooksModel>AuthorName}"
+                                        iconSrc="sap-icon://book"
+                                        iconDisplayShape="Square" />
+                                </f:header>
+                                <f:content>
+                                    <l:VerticalLayout id="_id_home_featuredBooks_verticalLayout1" class="sapUiContentPadding" width="100%" >
+                                        <l:BlockLayout id="_id_home_featuredBooks_blockLayout1" >
+                                            <l:BlockLayoutRow id="_id_home_featuredBooks_blockLayoutRow1">
+                                                <l:BlockLayoutCell id="_id_home_featuredBooks_blockLayoutCell1" title="" width="1">
+                                                    <HBox id="_id_home_featuredBooks_hbox1" class="sapUiTinyMarginBottom carouselImageContainer" > 
+                                                        <Image id="_id_home_featuredBook_image1" src="{FeaturedBooksModel>ImgLink}" width="100%" class="carouselImage" press="onDisplayOrder"/>
+                                                    </HBox>
+                                                </l:BlockLayoutCell>
+                                                <l:BlockLayoutCell id="_id_home_featuredBooks_blockLayoutCell2" title="" width="1">
+                                                    <HBox id="_id_home_featuredBooks_hbox2" class="sapUiTinyMarginBottom">                                                                                        
+                                                        <RatingIndicator id="_id_home_featuredBooks_ratingIndicator1" maxValue="5" class="sapUiSmallMarginBottom" value="3" tooltip="Rating" editable="false"/>
+                                                    </HBox>                                        
+                                                    <HBox id="_id_home_featuredBooks_vbox1" class="sapUiTinyMarginBottom" alignItems="Start">
+                                                        <Text text="Price: " class="OrderList_fcl_detailpage_text1_bold sapUiTinyMarginEnd" /> 
+                                                        <Text id="_id_home_featuredBooks_pricetext1" text="{FeaturedBooksModel>CurrencySymbol} {FeaturedBooksModel>Price}" class="priceText" />                                                                                         
+                                                    </HBox>
+                                                    <Label text="Stock: {FeaturedBooksModel>Stock}"></Label>   
+                                                    <FlexBox id="_id_home_featuredBooks_vbox2" class="sapUiTinyMarginBottom" direction="Row" wrap="Wrap" alignItems="Start" justifyContent="SpaceBetween" width="60%">
+                                                        <Button id="_id_home_featuredBooks_btnAddToCart1" text=" Add to Cart" type="Attention" icon="sap-icon://cart" press="onAddToCartPress"/>     
+                                                        <!-- <Button id="_id_home_featuredBooks_btnBuyNow" text="Buy Now" type="Emphasized" icon="sap-icon://money-bills" press="onBuyNowPress" />                                       -->
+                                                    </FlexBox>               
+                                                    <Toolbar design="Transparent" class=""/>                                                                         
+                                                    <HBox id="_id_home_featuredBooks_hbox3" class="sapUiTinyMarginBottom">         
+                                                        <ExpandableText id="_id_home_featuredBooks_expandableText1" text="Description: {FeaturedBooksModel>Description}" maxCharacters="50" ></ExpandableText>
+                                                    </HBox>                                            
+
+                                                </l:BlockLayoutCell>
+                                            </l:BlockLayoutRow>
+                                        </l:BlockLayout>
+                                    </l:VerticalLayout>
+                                </f:content>					
+                            </f:Card>
+                        </ScrollContainer>
+                    </Carousel>  
+                                      
+                </content>
+                
+
+                <!-- https://community.sap.com/t5/technology-blog-posts-by-members/how-to-create-a-sticky-button-in-sap-ui5/ba-p/13532270 -->
+                <!-- <VBox id="helpBox" alignItems="End" alignContent="End" justifyContent="End">
+                    <Button id="helpButton" icon="sap-icon://lightbulb" text="Ask Bok" type="Emphasized" width="5px" press="handleUrlPress" class="roundClass"/>
+                </VBox>   -->
+
+                <!-- Footer with Copyright -->                
+                <OverflowToolbar id="_id_home_overflowtoolbar_ftr" class="sapContrast sapUiMediumPadding" style="Clear">
+                    <ToolbarSpacer id="_id_home_toolbarspacer2" />
+                    <Label id="_id_home_lblCopyright" text="Copyright © 2026 BookShop | Aaron John E. Bolival | All rights reserved." wrapping="true" class="sapUiTinyMargin" />
+                    <ToolbarSpacer id="_id_home_toolbarspacer3" />
+                </OverflowToolbar>
+                
+            </Page>
+
+        </f:beginColumnPages>
+        <f:midColumnPages>
+            <Page
+                    id="_id_Home_DetailPage"
+                    title="Item"
+                    showNavButton="true"
+                    navButtonPress="onCloseDetail">
+                <content>
+                
+                    <VBox class="image_SizeDetailPageContainer1"> 
+                        <Image src="{FeaturedBooksModel>ImgLink}" class="image_SizeDetailPage1"></Image>    
+                    </VBox>
+                    
+                </content>
+            </Page>        
+        </f:midColumnPages>
+    
+    </f:FlexibleColumnLayout>    
+</mvc:View>

@@ -1,0 +1,296 @@
+<mvc:View controllerName="bookshop2.controller.OrderList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:m="sap.m"
+    xmlns:card="sap.f.cards"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    core:require="{Time: 'sap/ui/model/odata/type/Time'}">
+
+    <f:FlexibleColumnLayout
+        id="_id_OrderList_FCL"
+        layout="OneColumn"
+        backgroundDesign="Solid">
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!--  BEGIN COLUMN — Order Table                    -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <f:beginColumnPages>
+            <Page
+                id="_id_OrderListPage"
+                title="My Orders"
+                showNavButton="false"
+                navButtonPress=".onNavBack">
+
+                <content>
+                    <VBox >
+                        <Button text="Refresh" press="onRefreshModel" type="Emphasized" class="sapUiTinyMargin"/>
+                    </VBox>
+                    <Table
+                        id="_id_orderlist_orderTtable"
+                        items="{/Purchases}"
+                        noDataText="Your order list is empty."
+                        autoPopinMode="true"
+                        >
+
+                        <headerToolbar>
+                            <Toolbar>
+                                <Title text="Order List" />
+                                <ToolbarSpacer />
+                            </Toolbar>
+                        </headerToolbar>
+
+                        <columns>
+                            <Column hAlign="Begin"><Text text="Order ID" /></Column>
+                            <Column hAlign="Begin" width="50px"><Text text="Item No" /></Column>
+                            <Column><Text text="Book Title" /></Column>
+                            <Column hAlign="Center"><Text text="Total Item" /></Column>
+                            <Column hAlign="End" width="100px"><Text text="Total Price" /></Column>
+                            <!-- <Column hAlign="Center"><Text text="Currency" /></Column> -->
+                            <Column hAlign="Center" width="150px"><Text text="Order Date" /></Column>
+                            <Column hAlign="Center"><Text text="Order Time" /></Column>
+                            <Column hAlign="Center"><Text text="ExpectedDelivery Date" /></Column>
+                            <Column hAlign="Center"><Text text="Expected Delivery Time" /></Column>
+                            <Column hAlign="Center"><Text text="Status" /></Column>
+                            <Column hAlign="Center"><Text text="Action" /></Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{Orderid}" />
+                                    <Text text="{Itemno}" />
+                                    <Text text="{BookTitle}" maxLines="2" />
+                                    <Text text="{TotalItem}" />
+                                    <Text text="{Price} {Currency}" />
+                                    <!-- <Text text="{Currency}" /> -->
+                                    <Text
+                                        text="{
+                                        path: 'OrderDate',
+                                        type: 'sap.ui.model.odata.type.DateTime',
+                                        formatOptions: { style: 'long', strictParsing: true },
+                                        constraints: { displayFormat: 'Date' }
+                                    }" />
+                                    <Text text="{path: 'OrderTime', type: 'Time'}" />
+                                    <Text
+                                        text="{
+                                        path: 'DeliveryDate',
+                                        type: 'sap.ui.model.odata.type.DateTime',
+                                        formatOptions: { style: 'long', strictParsing: true },
+                                        constraints: { displayFormat: 'Date' }
+                                    }" />
+                                    <Text text="{path: 'DeliveryTime', type: 'sap.ui.model.odata.type.Time'}" />
+                                    <Text text="{Status}" />
+
+                                    <Toolbar design="Transparent"
+                                        class="sapUiTinyMarginBottom sapUiTinyMarginTop sapUiTinyMarginEnd sapUiTinyMarginBegin">
+                                        <ToolbarSpacer />
+                                        <Button
+                                            text=""
+                                            press="onDisplayOrder"
+                                            icon="sap-icon://display"
+                                            type="Default"
+                                            tooltip="Display Order" />
+                                        <Button
+                                            text=""
+                                            press="onCancelOrder"
+                                            type="Negative"
+                                            tooltip="Cancel Order"
+                                            enabled="{= ${Status} === 'Cancelled' || ${Status} === 'Delivered - Item Received' ? false : true }" />
+                                        <Button
+                                            text=""
+                                            press="onAutoAccept"
+                                            icon="sap-icon://accept"
+                                            type="Success"
+                                            tooltip="Accept Order"
+                                            enabled="{= ${Status} === 'Delivered' ? true : false }" />        
+                                        <Button
+                                            text=""
+                                            press="onDeleteOrderRecord"
+                                            icon="sap-icon://delete"
+                                            type="Negative"
+                                            tooltip="Delete Order History"
+                                            enabled="{= ${Status} === 'Cancelled' || ${Status} === 'Delivered - Item Received' ? true : false }" />                                                                             
+                                    </Toolbar>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+
+                    </Table>
+                </content>
+
+            </Page>
+        </f:beginColumnPages>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!--  MID COLUMN — Item Detail                      -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <f:midColumnPages>
+            <Page
+                id="_id_OrderList_DetailPage"
+                title="Item Details"
+                showNavButton="true"
+                navButtonPress="onCloseDetail">
+
+                <content>
+                    <VBox class="sapUiMediumMargin">
+                        <FlexBox width="100%" direction="Row" wrap="Wrap" justifyContent="SpaceAround" fitContainer="true">
+
+                            <f:Card class="sapUiMediumMarginEnd sapUiSmallMarginBottom" width="200px">
+                                <f:header>
+                                    <card:Header
+                                        title="Status"
+                                        iconSrc="sap-icon://status" />
+                                </f:header>
+                                <f:content>
+                                    <VBox
+                                        height="20px"
+                                        class="sapUiSmallMargin"
+                                        justifyContent="Center">
+                                        <HBox justifyContent="SpaceBetween">
+                                            <Text class="OrderList_fcl_detailpage_text1_bold"  text="{Status}"></Text>
+                                        </HBox>
+
+                                    </VBox>
+                                </f:content>
+                            </f:Card>
+
+                            <f:Card class="sapUiMediumMarginEnd sapUiSmallMarginBottom" width="200px">
+                                <f:header>
+                                    <card:Header
+                                        title="Delivery Date"
+                                        iconSrc="sap-icon://date-time" />
+                                </f:header>
+                                <f:content>
+                                    <VBox
+                                        height="20px"
+                                        class="sapUiSmallMargin"
+                                        justifyContent="Center">
+                                        <HBox justifyContent="SpaceBetween">
+                                            <Text
+                                                class="OrderList_fcl_detailpage_text1_bold" 
+                                                text="{
+                                                path: 'DeliveryDate',
+                                                type: 'sap.ui.model.odata.type.DateTime',
+                                                formatOptions: { style: 'long', strictParsing: true },
+                                                constraints: { displayFormat: 'Date' }
+                                            }" />
+                                        </HBox>
+
+                                    </VBox>
+                                </f:content>
+                            </f:Card>
+
+
+                            <f:Card class="sapUiMediumMarginEnd sapUiSmallMarginBottom" width="200px">
+                                <f:header>
+                                    <card:Header
+                                        title="Delivery Time"
+                                        iconSrc="sap-icon://date-time" />
+                                </f:header>
+                                <f:content>
+                                    <VBox
+                                        height="20px"
+                                        class="sapUiSmallMargin"
+                                        justifyContent="Center">
+                                        <HBox justifyContent="SpaceBetween">
+                                            <Text text="{path: 'DeliveryTime', type: 'sap.ui.model.odata.type.Time'}"  class="OrderList_fcl_detailpage_text1_bold"/> 
+                                        </HBox>
+
+                                    </VBox>
+                                </f:content>
+                            </f:Card>
+
+                            <f:Card class="sapUiMediumMarginEnd sapUiSmallMarginBottom" width="200px">
+                                <f:header>
+                                    <card:Header
+                                        title="Order Date"
+                                        iconSrc="sap-icon://date-time" />
+                                </f:header>
+                                <f:content>
+                                    <VBox
+                                        height="20px"
+                                        class="sapUiSmallMargin"
+                                        justifyContent="Center">
+                                        <HBox justifyContent="SpaceBetween">
+                                            <Text
+                                                class="OrderList_fcl_detailpage_text1_bold" 
+                                                text="{
+                                                path: 'OrderDate',
+                                                type: 'sap.ui.model.odata.type.DateTime',
+                                                formatOptions: { style: 'long', strictParsing: true },
+                                                constraints: { displayFormat: 'Date' }
+                                            }" />
+                                        </HBox>
+
+                                    </VBox>
+                                </f:content>
+                            </f:Card>
+
+                            <f:Card class="sapUiMediumMarginEnd sapUiSmallMarginBottom" width="200px">
+                                <f:header>
+                                    <card:Header
+                                        title="Order Time"
+                                        iconSrc="sap-icon://date-time" />
+                                </f:header>
+                                <f:content>
+                                    <VBox
+                                        height="20px"
+                                        class="sapUiSmallMargin"
+                                        justifyContent="Center">
+                                        <HBox justifyContent="SpaceBetween">
+                                            <Text text="{path: 'OrderTime', type: 'sap.ui.model.odata.type.Time'}"  class="OrderList_fcl_detailpage_text1_bold"/> 
+                                        </HBox>
+
+                                    </VBox>
+                                </f:content>
+                            </f:Card>
+                            
+                                                                                    
+                        </FlexBox>                    
+                        <Toolbar design="Transparent" class="sapUiSmallMargin"/>
+
+                        <FlexBox 
+                            direction="Row"
+                            wrap="Wrap"
+                            width="100%"
+                            fitContainer="true"
+                            justifyContent="SpaceAround"
+                            alignItems="Start"
+                            alignContent="SpaceAround"
+                            
+                        >   
+                            <VBox width="30%" class="" justifyContent="Center" alignContent="Center" alignItems="Center">
+                                <Image src="{ImageLink}" width="100%"></Image>
+                            </VBox>
+                            <VBox width="50%" class="">
+                                <Label text="Title:" class="OrderList_fcl_detailpage_text1_bold"></Label>
+                                <Text text="{BookTitle}"  class="OrderList_fcl_detailpage_text1 sapUiSmallMarginBottom" />
+
+                                <Label text="Author:" class="OrderList_fcl_detailpage_text2_bold"></Label>
+                                <Text text="{AuthorName}" class="OrderList_fcl_detailpage_text2 sapUiSmallMarginBottom"/>
+                                
+                                <Label text="Description:" class="OrderList_fcl_detailpage_text2_bold"></Label>
+                                <Text text="{Description}" class="OrderList_fcl_detailpage_text2 sapUiSmallMarginBottom"/>
+
+                                <Label text="Book Price:" class="OrderList_fcl_detailpage_text2_bold"></Label>
+                                <Text text="{Currency} {BookPrice}" class="OrderList_fcl_detailpage_text2 sapUiSmallMarginBottom"/>
+
+                                <Label text="Total Item Bought:" class="OrderList_fcl_detailpage_text2_bold"></Label>
+                                <Text text="{TotalItem}" class="OrderList_fcl_detailpage_text2 sapUiSmallMarginBottom"/>
+
+                                <Label text="Total Price:" class="OrderList_fcl_detailpage_text2_bold"></Label>
+                                <Text text="{Currency} {TotalPrice}" class="OrderList_fcl_detailpage_text2 sapUiSmallMarginBottom"/>                                
+                            </VBox>
+
+                        </FlexBox>
+
+                    </VBox>
+                </content>
+
+            </Page>
+        </f:midColumnPages>
+
+    </f:FlexibleColumnLayout>
+
+</mvc:View>

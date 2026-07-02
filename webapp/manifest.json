@@ -1,0 +1,158 @@
+{
+  "_version": "1.83.1",
+  "sap.app": {
+    "id": "bookshop2",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.24.0",
+      "toolsId": "e951f2db-7389-4fb6-9f7b-926ea9d2bbf4"
+    },
+    "dataSources": {
+      "ZUI_BOOKSHOP_V2_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZUI_BOOKSHOP_V2_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/mainService/ZUI_BOOKSHOP_V2_VAN.xml",
+          "useBatch": false
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZUI_BOOKSHOP_V2/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZUI_BOOKSHOP_V2_VAN"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    },
+    "fullWidth": true
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.145.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "bookshop2.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "bookshop2.view",
+        "async": true,
+        "viewPath": "bookshop2.view"
+      },
+      "routes": [
+        {
+          "name": "RouteHome",
+          "pattern": ":?query:",
+          "target": [
+            "TargetHome"
+          ]
+        },
+        {
+          "name": "RouteAllBooks",
+          "pattern": "allBooks/:filterType:/:filterValue:",
+          "target": [
+            "TargetAllBooks"
+          ]
+        },
+        {
+          "name": "RouteCartList",
+          "pattern": "cartList",
+          "target": [
+            "TargetCartList"
+          ]
+        },
+        {
+          "name": "RouteOrderList",
+          "pattern": "orderList",
+          "target": [
+            "TargetOrderList"
+          ]
+        }        
+      ],
+      "targets": {
+        "TargetHome": {
+          "id": "Home",
+          "name": "Home"
+        },
+        "TargetAllBooks": {
+          "id": "AllBooks",
+          "name": "AllBooks"
+        },
+        "TargetCartList": {
+          "id": "CartList",
+          "name": "CartList"
+        },
+        "TargetOrderList": {
+          "id": "OrderList",
+          "name": "OrderList"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "bookshop2.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

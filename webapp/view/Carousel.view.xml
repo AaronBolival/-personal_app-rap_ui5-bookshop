@@ -1,0 +1,63 @@
+<mvc:View
+    controllerName="bookshop2.controller.Carousel"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <HBox
+        id="id_carouselHBox"
+        justifyContent="Start"
+        renderType="Bare"
+        backgroundDesign="Transparent"
+        class="sapUiSmallMargin"
+    >
+        <Panel
+            id="carouselContainer"
+            height="30rem"
+            backgroundDesign="Transparent"
+        >
+            <Carousel
+                id="id_carousel"
+                ariaLabelledBy="carouselTitle"
+                loop="true"
+                showPageIndicator="true"
+                pageIndicatorBackgroundDesign="Transparent"
+                pageIndicatorBorderDesign="None"
+                backgroundDesign="Transparent"
+            >
+                <Image
+                    id="_IDGenImage"
+                    src="/externalObjects/images/img1.png"
+                    width="100%"
+                    height="100%"
+                    densityAware="false"   
+                    mode="Background"
+                    backgroundSize="cover"
+                    backgroundPosition="center center"
+                    backgroundRepeat="no-repeat"                
+                />
+                <Image
+                    id="_IDGenImage1"
+                    src="/externalObjects/images/img2.png"
+                    width="100%"
+                    height="100%"
+                    densityAware="false"
+                    mode="Background"
+                    backgroundSize="cover"
+                    backgroundPosition="center center"
+                    backgroundRepeat="no-repeat"    
+                />
+                <Image
+                    id="_IDGenImage2"
+                    src="/externalObjects/images/img3.png"
+                    width="100%"
+                    height="100%"
+                    densityAware="false"
+                    mode="Background"
+                    backgroundSize="cover"
+                    backgroundPosition="center center"
+                    backgroundRepeat="no-repeat"    
+                />
+            </Carousel>
+        </Panel>
+    </HBox>
+</mvc:View>

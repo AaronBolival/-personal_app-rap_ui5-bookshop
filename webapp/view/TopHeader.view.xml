@@ -1,0 +1,33 @@
+<mvc:View controllerName="bookshop2.controller.TopHeader"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+            <FlexBox id="_id_topHeader" class="sapUiSmallMargin" justifyContent="SpaceBetween" alignItems="Center" backgroundDesign="Transparent" direction="Row" wrap="Wrap" rowGap="2rem" > 
+                <VBox id="id_topHeaderLeftBox" backgroundDesign="Transparent" width="30%" height="auto" alignItems="Start" alignContent="Center" > 
+                        
+                        <Image
+                            id="_id_logo"
+                            src="/externalObjects/images/Logo.png"
+                            width="auto"
+                            height="4rem"
+                            press="onLogoPress"
+                        />                 
+                </VBox>
+                <HBox id="_id_topHeaderRightBox" >
+
+                    <HBox id="_id_sub_rightHeader1" width="100%" >
+                        <SearchField id="_IDGenSearchField" width="100%" class="sapUiSizeCozy" search="onSearchItem" />
+                    </HBox>
+
+                    <HBox id="_id_sub_rightHeader2" justifyContent="SpaceBetween" alignItems="Center" alignContent="Center" backgroundDesign="Transparent" >
+                        <Button id="_id_btnOrderList" text="My Orders" type="Transparent" press="onOrderList"/> 
+                    </HBox>
+
+                    <HBox id="_id_sub_rightHeader3">
+                        <Text id="_id_lblCartItemsCount" text="{= ${CartListModel>/items}.length }" class="sapUiSmallMarginBegin"/>
+                        <Button id="_id_btnCart" icon="sap-icon://cart" type="Transparent" press="onCartPress"/>
+                    </HBox>
+
+                </HBox>
+
+            </FlexBox>
+</mvc:View>

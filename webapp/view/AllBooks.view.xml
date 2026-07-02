@@ -1,0 +1,95 @@
+<mvc:View controllerName="bookshop2.controller.AllBooks"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:t="sap.tnt"
+    xmlns:grid="sap.ui.layout.cssgrid"
+    xmlns:layout="sap.ui.layout">
+
+     <f:FlexibleColumnLayout
+        id="_id_AllBooks_FCL"
+        layout="OneColumn"
+        backgroundDesign="Solid">
+
+        <f:beginColumnPages>
+
+            <Page id="_id_AllBooksPage" title="{i18n>title}" showNavButton="false" navButtonPress="onNavBack" class="sapUiResponsiveContentPadding" >
+                <content>
+
+                    <mvc:XMLView id="id_xmlview_AllBooks_TopHeader" controllerName="bookshop2.controller.TopHeader" viewName="bookshop2.view.TopHeader"></mvc:XMLView>  
+
+                    <f:GridList id="_id_allbooks_gridlist" 
+                        headerText="List of Books"
+                        footerText="End of List"
+                        growing="true"
+                        growingThreshold="10"
+                        showNoData="true"
+                        noDataText="No Books to display"
+                        items="{/Books}"
+                        >
+                        <f:customLayout >
+                            <grid:GridBoxLayout id="_id_allbooks_gridlist_boxlayout1" boxWidth="25rem"/>
+                        </f:customLayout>
+
+                        <f:GridListItem id="_id_allbooks_gridlistitem1" type="Active" press="onBuyNowPress"> 
+                            <VBox id="_id_allbooks_gridlistitem1_vbox" >
+                                <layoutData>
+                                    <FlexItemData id="_id_allbooks_gridlistitem1_flexitemdata" growFactor="1" shrinkFactor="0" alignSelf="Center" /><!-- Don't shrink below minimum size. Fill space if available. -->
+                                </layoutData>
+
+                                <FlexBox id="_id_allbooks_gridlistitem_fbox_books_conainer1" class="" justifyContent="SpaceAround" direction="Row">
+                                    <VBox id="_id_allbooks_gridlistitem1_vbox1" class="sapUiSmallMarginTop" width="70%"> 
+                                        <Text id="_id_allbooks_gridlistitem1_title" text="{Title}" wrapping="true" class="AllBooks_fontsize1" wrappingType="Normal" />
+                                        <Label id="_id_allbooks_gridlistitem1_author" text="{AuthorName}" wrapping="true" class="sapUiTinyMarginBottom" />                                
+                                    </VBox>
+                                    <VBox id="_id_allbooks_gridlistitem1_vbox2" class="sapUiSmallMarginTop" width="20%">
+                                        <Title id="_id_allbooks_gridlistitem1_price_hdr" text="{CurrencySymbol} {Price}" wrapping="true" class="priceText "/>
+                                        <Label id="_id_allbooks_gridlistitem1_books" text="Stock: {Stock}" wrapping="true" class="sapUiTinyMarginBottom" />
+                                    </VBox>
+                                </FlexBox>
+
+                                <FlexBox id="_id_allbooks_gridlistitem_fbox_books_conainer2" direction="Row" class="sapUiTinyPadding" 
+                                        justifyContent="Center" alignItems="Center" alignContent="Center">
+                                    <Image id="_id_allbooks_gridlistitem_vbox_bookimg" src="{ImgLink}" width="100%" height="20rem" densityAware="false" class="sapUiSmallMarginTop" press="onDisplayOrder" />
+                                </FlexBox>
+
+                                <VBox id="_id_allbooks_gridlistitem1_vbox3" class="sapUiSmallMargin">                       
+                                    <ExpandableText id="_id_allbooks_gridlistitem1_description" text="Description: {Description}" wrappingType="Normal" maxCharacters="50" textDirection="LTR" class="sapUiSmallMargin"/>
+                                </VBox>
+
+                                <OverflowToolbar id="_id_allbooks_gridlistitem1_overflowtoolbar_ftr" class="sapContrast sapUiSmallPadding" style="Clear">
+                                    <ToolbarSpacer id="_id_allbooks_gridlistitem1_toolbarspacer2" />
+                                    <Button id="_id_allbooks_gridlistitem1_btn_addtocart" text="Add to Cart" type="Attention" icon="sap-icon://cart" press="onAddToCartPress"/>
+                                    <!-- <Button id="_id_allbooks_gridlistitem1_btn_buynow" text="Buy Now" type="Emphasized" icon="sap-icon://money-bills" /> -->
+                                </OverflowToolbar>
+
+                                <OverflowToolbar id="_id_allbooks_gridlistitem1_overflowtoolbar_ftr2" class="sapContrast" style="Clear">
+                                    <ToolbarSpacer id="_id_allbooks_gridlistitem1_toolbarspacer3" />
+                                </OverflowToolbar>
+                            </VBox>
+                        </f:GridListItem>
+                        
+                    </f:GridList>
+
+                </content>
+            </Page>
+
+        </f:beginColumnPages>
+
+        <f:midColumnPages>
+            <Page
+                    id="_id_AllBooks_DetailPage"
+                    title="Item"
+                    showNavButton="true"
+                    navButtonPress="onCloseDetail">
+                <content>
+                
+                    <VBox class="image_SizeDetailPageContainer1"> 
+                        <Image src="{ImgLink}" class="image_SizeDetailPage1"></Image>    
+                    </VBox>
+
+                </content>
+            </Page>
+        </f:midColumnPages>
+    </f:FlexibleColumnLayout>    
+</mvc:View>

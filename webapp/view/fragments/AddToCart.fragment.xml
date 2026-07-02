@@ -1,0 +1,36 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="_id_fragment_addToCartDialog"
+        showHeader="true"
+        title="Confirmation"
+    >
+        <customHeader />
+        <content>
+            <FlexBox
+                alignItems="Center"
+                justifyContent="Center"
+                height="100%"
+                width="100%"
+            >
+                <Text text="Do you want to add this item to cart?" />
+            </FlexBox>
+        </content>
+        <beginButton>
+            <Button
+                text="No"
+                press="onNoBtnDialog"
+                type="Negative"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                text="Yes"
+                press="onYesBtnDialog"
+                type="Success"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

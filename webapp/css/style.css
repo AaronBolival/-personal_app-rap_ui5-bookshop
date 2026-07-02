@@ -1,0 +1,107 @@
+/* Enter your custom styles here */
+.testDesign{
+    background-color: red;
+    border: solid 1px black;
+}
+
+.lblBukShap{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.lblTextSize1{
+    font-size: 2.2rem;
+}
+.customSearchField{
+    width: 100%;
+}
+.customSearchField .sapMInputBaseInner{
+    padding: 0.5rem;
+}
+.customSearchField .sapMInputBaseInner::placeholder{
+    color: #999;
+    font-style: italic;
+}
+.carouselImage{
+  border-radius: 8px;
+  object-fit: cover;
+}
+.logo{
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+}
+
+.priceText{
+    font-size: 1.2rem;
+    color: rgb(218, 14, 14);
+}
+
+
+/* Floating Button */
+.roundClass .sapMBtnInner {
+  /*button round size*/
+	background: #4679BD; 
+    box-shadow: 10 20 3px grey;
+    border-color: solid white;
+    color: white;                 /* text colour in button*/
+    padding: 10px;                /*button size*/
+    text-align: centre;           /*text alignment in button*/
+    text-decoration: none;
+    display: inline-block;
+    font-size: 12px;
+    margin: -50px -50px;
+    cursor: pointer;
+    height: 80px;
+    width: 80px;
+    position: fixed;         /*this one is the main thing for the sticky button*/
+    opacity: 1;
+    top: 95%;
+    z-index: 500;
+    border-radius: 50px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.roundClass .sapMBtnText>.sapMBtnIcon {
+   display: contents;
+   line-height: 1.9rem; /* Add this line when you are using height as 6rem */
+}
+.roundClass .sapMBtnInner.sapMBtnText {
+    padding-left: 0.75rem;
+}    
+.roundClass .sapMBtnContent {
+    line-height: normal;
+}
+.backgroundRed{
+    background-color: red;
+}
+.OrderList_fcl_detailpage_text1_bold{
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+.OrderList_fcl_detailpage_text2_bold{
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+.OrderList_fcl_detailpage_text1{
+    font-size: 1.1rem;
+}
+.OrderList_fcl_detailpage_text2{
+    font-size: 1.1rem;
+}
+.AllBooks_fontsize1{
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+.image_SizeDetailPageContainer1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+.image_SizeDetailPage1{
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    width: 100%;
+}

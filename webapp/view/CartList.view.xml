@@ -1,0 +1,114 @@
+<mvc:View controllerName="bookshop2.controller.CartList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core">
+
+    <Page id="_id_CartListPage" title="My Cart" showNavButton="false" navButtonPress=".onNavBack">
+
+        <content>
+            <Table
+                id="id_cartlist_cartTable"
+                items="{CartListModel>/items}"
+                noDataText="Your cart is empty.">
+
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Cart Items ({= ${CartListModel>/items}.length })" />
+                        <ToolbarSpacer />
+                        <Button id="_id_OrderList_btnOrderList" text="My Orders" type="Ghost" press="onOrderList"/>
+                        <Button
+                            text="Clear Cart"
+                            icon="sap-icon://delete"
+                            type="Reject"
+                            press=".onClearCart" />
+                            
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column>
+                        <Text text="Book Title" />
+                    </Column>
+                    <Column>
+                        <Text text="Description" />
+                    </Column>
+                    <Column hAlign="Center">
+                        <Text text="Stock" />
+                    </Column>
+                    <Column hAlign="Center">
+                        <Text text="Currency" />
+                    </Column>
+                    <Column hAlign="End">
+                        <Text text="Price" />
+                    </Column>
+                    <Column hAlign="Center">
+                        <Text text="Quantity" />
+                    </Column>                    
+                    <Column hAlign="End">
+                        <Text text="Total Price" />
+                    </Column>                  
+                    <Column hAlign="Center">
+                        <Text text="Action" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <!-- Item Title -->
+                            <Text text="{CartListModel>Title}" />
+
+                            <!-- Description -->
+                            <Text text="{CartListModel>Description}" maxLines="2" />
+
+                            <!-- Stock -->
+                            <Text text="{CartListModel>Stock}" />
+
+                            <!-- Currency -->
+                            <Text text="{CartListModel>Currency}" />
+
+                            <!-- Price -->
+                            <Text text="{CartListModel>Price}" />
+
+                            <!-- Quantity — Editable -->
+                            <StepInput
+                                value="{CartListModel>Quantity}"
+                                min="1"
+                                max="{CartListModel>Stock}"
+                                step="1"
+                                textAlign="Center"
+                                change=".onQuantityChange" />
+
+                            <!-- Total Price -->
+                            <Text text="{CartListModel>totalPrice}" />
+
+                            <!-- Remove Button -->
+                            <Button
+                                icon="sap-icon://delete"
+                                type="Reject"
+                                press=".onRemoveItem" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+        </content>
+
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <!-- <Title text="{CartListModel>/totalAmount}" /> -->
+                <Title id="_id_cartlist_total" text="{FinalPriceModel>/currency} {FinalPriceModel>/totalAmount}"/>
+                <!-- <ToolbarSpacer /> -->
+                <Button
+                    text="Checkout"
+                    icon="sap-icon://accept"
+                    type="Emphasized"
+                    press=".onCheckout2" />
+            </Toolbar>
+        </footer>
+
+    </Page>
+
+</mvc:View>
